@@ -12,24 +12,24 @@ tags:
   - resilience
   - dhcp
   - belgium
-summary: "A Brussels court order makes public DNS resolvers block sports-piracy domains for Belgian users. Cisco has switched OpenDNS off and Cloudflare withdraws 1.1.1.1 on 9 January 2027, while Google complies. Here is what changes and what to check in your own network."
-description: "Belgium's DNS blocking order explained: OpenDNS offline since 17 Dec, 1.1.1.1 gone on 9 Jan 2027, Google returning REFUSED. The resolver audit to run now."
+summary: "A Brussels court order makes public DNS resolvers block sports-piracy domains for Belgian users. Cisco has suspended OpenDNS and Cloudflare withdraws 1.1.1.1 on 9 January 2027, while Google complies. Here is what changes and what to check in your own network."
+description: "Belgium's DNS blocking order explained: OpenDNS suspended from 17 Dec, 1.1.1.1 gone on 9 Jan 2027, Google returning REFUSED. The resolver audit to run now."
 ---
 
-On 9 January 2027, Cloudflare stops serving 1.1.1.1 to anyone whose IP address geolocates to Belgium. Cisco already switched OpenDNS off there on 17 December. Both addresses tend to end up in DHCP scopes, firewall forwarders and appliance defaults. Often someone typed them in years ago as a quick fix and nobody has looked at them since. Now a court order has removed them for a whole country with a few weeks' notice, over the holidays. That is worth an hour of any network team's time, inside Belgium or not.
+On 9 January 2027, Cloudflare stops serving 1.1.1.1 to anyone whose IP address geolocates to Belgium. According to Cisco's notice, OpenDNS has been unavailable there since 17 December. Both addresses tend to end up in DHCP scopes, firewall forwarders and appliance defaults. Often someone typed them in years ago as a quick fix and nobody has looked at them since. Now a court order has removed them for a whole country with a few weeks' notice, over the holidays. That is worth an hour of any network team's time, inside Belgium or not.
 
 ## What the court ordered
 
 The case goes back to 28 March 2025. At the request of DAZN and The 12th Player, the President of the French-speaking Business Court of Brussels issued an ex parte order (ref. RR/25/00020). It covers the five Belgian access providers (VOO, Orange Belgium, Proximus, Telenet and Digi) and three public resolver operators: Cloudflare, Google and Cisco.
 
-The resolver operators must block, "from Belgian territory", a list of domains that the court found give access to infringing sports streams. The list is a moving target: mirrors, redirections and copycat sites get added as the Belgian anti-piracy department or DAZN notify them, and names that no longer serve the target sites get unblocked. Blocking has to be live 1 hour 30 minutes before each Pro League match when the update arrives at least two working days ahead. The penalty for not complying is €100,000 per day for each resolver operator.
+The resolver operators must block, "from Belgian territory", a list of domains that the court found give access to infringing sports streams. The list is a moving target: mirrors, redirections and copycat sites get added as the Belgian anti-piracy department or DAZN notify them, and names that no longer serve the target sites get unblocked. Updates are tied to the football calendar. DAZN names the matchday each update is for, the operators get it about a week ahead, and the blocks must be live 1 hour 30 minutes before kick-off. There is at most one update a week, with up to 100 new sites. The 2025 order set the penalty at €100,000 per day of non-compliance.
 
-Google, Cloudflare and Cisco challenged it. On 20 August 2026 the same court, now hearing both sides, mostly confirmed the order, with two changes:
+Google, Cloudflare and Cisco challenged it. On 20 August 2026 the same court, now hearing both sides, mostly confirmed the order, with these changes:
 
 - **No notice page.** The original order also required operators to redirect users to a notice page. The court removed that duty for the resolver operators.
-- **Cisco OpenDNS LLC dropped.** The court took that entity out of the case because it no longer runs the service itself. Cisco Systems Inc. stays bound.
-
-The anti-piracy department then gave the resolver operators three months from service of that ruling to implement the current list. After that, each update must be in place within five working days.
+- **Cisco OpenDNS LLC dropped.** The court declared the case against that entity inadmissible. The department notes it no longer runs the service itself since Cisco acquired it. Cisco Systems Inc. stays bound.
+- **Deadlines.** The resolver operators get three months from service of the ruling to put the blocks in place, then five days for each update.
+- **A softer penalty.** The €100,000 only becomes due after those three months, and only counts days when matches DAZN holds rights to are broadcast live. It doesn't apply to under-blocking caused by an exceptional geolocation error. It stops at €20 million per operator.
 
 The court orders themselves are not public. The details above come from the department's decision of 7 September 2026, which quotes them.
 
@@ -49,20 +49,20 @@ Cisco's argument to the Belgian department sums up the engineering problem. In i
 - **geolocated**: only for clients that geolocate to Belgium,
 - **dynamic**: updated within days, and timed against a match calendar.
 
-All of it has to run on an anycast resolver serving the whole world. Cisco says switching OpenDNS off for Belgium is the only measure it can technically take. Cloudflare reached the same answer for 1.1.1.1 and calls withdrawal its "only viable option" to avoid the penalties while its appeal runs. Google already operates per-country court-ordered blocking (Belgium is on its list next to Australia, France, India, Italy and Portugal) and absorbed one more list.
+All of it has to run on an anycast resolver serving the whole world. Cisco says switching OpenDNS off for Belgium is the only measure it can technically take. Cloudflare reached the same answer for 1.1.1.1 and calls withdrawal its "only viable option" for avoiding the penalties, which it says start to accrue in January, before its appeal can be heard. Google already operates per-country court-ordered blocking (Belgium is on its list next to Australia, France, India, Italy and Portugal) and absorbed one more list.
 
-Cisco's own commercial products are a different case. Cisco says registered Umbrella and Secure Access devices and networks are not affected. The suspension hits the free public OpenDNS service.
+Cisco's own commercial products are a different case. Cisco says registered Umbrella and Secure Access devices and networks are not affected. The suspension hits the public OpenDNS resolvers.
 
-My reading of why the operators split this way: Google already had the machinery. It runs court-ordered block lists country by country, so Belgium meant one more list in a system that was already built and tested. Cisco and Cloudflare would have had to build that system first, on a global anycast service. It would need a geolocation decision on every query and a list that changes within days, with blocks timed to kick-off. Both say that would hurt the performance and reliability of a service the whole world uses. Faced with €100,000 a day while the appeal runs, leaving the country is the cheaper and cleaner move. That's my interpretation of their public statements, not something either company has said in those words.
+My reading of why the operators split this way: Google already had the machinery. It runs court-ordered block lists country by country, so Belgium meant one more list in a system that was already built and tested. Cisco and Cloudflare would have had to build that system first, on a global anycast service. It would need a geolocation decision on every query and a list that changes within days, with blocks timed to kick-off. Cisco says the changes would compromise the performance, stability and security of the service, and Cloudflare calls them unworkable. With penalties of up to €20 million each accruing before the appeal is heard, leaving the country is the cheaper and cleaner move. That's my interpretation of their public statements, not something either company has said in those words.
 
 ## What failure looks like
 
-This is the part that will cost helpdesks time. Cloudflare will answer Belgian clients with a DNS error instead of a valid answer. Since the court removed the notice-page duty, there is no notice page and no explanation. Applications just fail to resolve names.
+This is the part that will cost helpdesks time. Cloudflare will answer Belgium-geolocated clients with a DNS error instead of a valid answer. There is no notice page and no explanation. Applications just fail to resolve names.
 
 Three details make it harder to spot:
 
 - **Two addresses, one resolver.** 1.0.0.1 is a second address for the same Cloudflare resolver. A DHCP scope or forwarder list that holds both has no fallback once Cloudflare withdraws.
-- **Geolocation, not location.** The trigger is the client's egress IP geolocating to Belgium. Cloudflare warns that users in northern France and the southern Netherlands may be caught. A Belgian-registered IP used from abroad is in scope too.
+- **Geolocation, not location.** The trigger is the client's egress IP geolocating to Belgium. Cloudflare warns that users in northern France and the southern Netherlands may be caught. The CCB notes it's the egress IP that counts, not where the user is.
 - **The symptom looks like a dead link.** IP connectivity works and names don't. The CCB advises helpdesks to ask first which resolver the device uses.
 
 Google's behaviour is different and more visible: a `REFUSED` response code. Google says it may add Extended DNS Error 16 (Censored), so a client that reads the EDE can tell a policy block from a broken path.
@@ -76,7 +76,7 @@ The CCB's advisory gives the list. Here it is as an audit order for an enterpris
 3. **Static resolver settings** on servers, routers, switches, wireless controllers and appliances.
 4. **Encrypted DNS profiles**: DoH settings pushed to browsers, and Android Private DNS on managed phones.
 5. **Applications** that carry their own resolver configuration.
-6. **Hardcoded resolvers** in printers, cameras, TVs, sensors, NAS boxes and access points. Cloudflare warns some of these will need a firmware update, and some won't work again without one.
+6. **Hardcoded resolvers** in printers, cameras, TVs, sensors, NAS boxes and access points. Cloudflare warns that where the manufacturer offers no update, some won't work again until they're replaced.
 
 For the change itself:
 
