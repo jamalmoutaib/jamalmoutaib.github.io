@@ -2,7 +2,7 @@
 title: "Fixing BGP Flapping Over AWS Direct Connect: A Root-Cause Checklist for Hybrid Cloud Network Engineers"
 date: 2026-05-17
 draft: false
-categories: ["cloud-networking"]
+categories: ["explainer", "cloud-networking"]
 tags: ["bgp", "aws", "direct-connect", "hybrid-cloud", "troubleshooting", "automation"]
 summary: "A systematic, ordered checklist for diagnosing intermittent BGP flapping over AWS Direct Connect — BFD, timers, MTU, physical layer, and the AWS-side checks vendor docs don't walk you through."
 description: "Diagnose and fix intermittent BGP flapping over AWS Direct Connect with an ordered root-cause checklist covering BFD, BGP timers, MTU, physical layer, and AWS Health Dashboard checks."
@@ -14,11 +14,13 @@ Intermittent BGP flapping over Direct Connect is one of those problems that look
 
 ```mermaid
 graph LR
-    A[On-prem CPE Router] -->|Private VIF| B[Direct Connect Location]
+    A[On-prem CPE Router] -->|Private or transit VIF| B[Direct Connect Location]
     B --> C[Direct Connect Gateway]
-    C --> D[Virtual Private Gateway / Transit Gateway]
+    C -->|private VIF| D[Virtual Private Gateway]
+    C -->|transit VIF| F[Transit Gateway]
     D --> E[VPC]
-    A -.BFD/BGP session.-> C
+    F --> E
+    A -.BFD/BGP session.-> B
 ```
 
 The BGP session runs CPE-to-AWS across that whole path, but most flapping causes live in the first two hops — the physical cross-connect and the CPE-side config. Not in AWS's infrastructure.
@@ -35,27 +37,27 @@ show interface TenGigabitEthernet0/0/1 | include CRC|error|drop
 
 CRC errors or input errors climbing over time point at the cross-connect, the optic, or the patch panel at the colo — not BGP. Clean physical counters don't tell you where the problem is, but they tell you where it isn't. Don't skip this because it feels too basic.
 
-### 2. BFD timer mismatch
+### 2. BFD configuration
 
-If BFD is enabled, asymmetric intervals cause one side to declare the neighbor dead before the other side agrees — which presents as flapping rather than a clean down event.
+AWS enables asynchronous BFD on its side of every Direct Connect VIF, with a 300 ms minimum interval and a multiplier of 3, but it only runs if you enable it on your router too. BFD negotiates the interval in each direction (the slower of one side's transmit and the other's receive), so different settings on the two ends are not a fault on their own. Two things are: BFD not running at all, so failures take the BGP hold timer to detect, and BFD running together with BGP graceful restart, which AWS recommends against.
 
 ```text
 show bfd neighbors details
 ```
 
-Confirm the negotiated interval and multiplier match what you intended on both ends. If you didn't explicitly configure BFD intervals on the CPE side, you're running platform defaults. Confirm what those actually are on your hardware — don't assume.
+Confirm BFD is up and the negotiated interval and multiplier are what you intended. If you didn't explicitly configure BFD intervals on the CPE side, you're running platform defaults. Confirm what those actually are on your hardware — don't assume.
 
-### 3. BGP keepalive/hold timer mismatch
+### 3. BGP keepalive/hold timers
 
 ```text
 show bgp neighbors | include Hold|Keepalive
 ```
 
-Less common than BFD mismatches, but worth thirty seconds — especially if BFD isn't in use and the flap interval roughly matches a hold-timer expiry.
+AWS defaults to a 30-second keepalive and a 90-second hold time, and the timers negotiate down to the lower value, so a mismatch by itself won't flap the session. What to look for is keepalives being lost: worth thirty seconds, especially if BFD isn't in use and the flap interval roughly matches a hold-timer expiry.
 
 ### 4. MTU / jumbo frame mismatch
 
-Direct Connect private VIFs support 9001-byte jumbo frames, but only if every hop in the path agrees — CPE interface, any intermediate switch, and the AWS-side VIF. A mismatch here doesn't always show as a clean BGP down. More often it shows as a session that establishes cleanly, then drops under load, when a routing update larger than the smallest MTU in the path needs to get through.
+Direct Connect private VIFs support a 9001-byte MTU and transit VIFs 8500 (the default for both is 1500), but only if every hop in the path agrees — CPE interface, any intermediate switch, and the AWS-side VIF. A mismatch here doesn't always show as a clean BGP down. More often it shows as a session that establishes cleanly, then drops under load, when a routing update larger than the smallest MTU in the path needs to get through.
 
 ```text
 show interface TenGigabitEthernet0/0/1 | include MTU
@@ -109,10 +111,12 @@ Watch `Up/Down` time climb continuously across at least one full suspected-trigg
 ## Key takeaways
 
 - Physical layer first. It's the fastest check and eliminates an entire category of cause.
-- BFD mismatches present as flapping, not a clean down. Don't assume symmetry just because BFD is enabled on both ends.
+- BFD has to be enabled on your router; AWS's side alone isn't enough. Don't combine it with graceful restart.
 - MTU mismatches under jumbo-frame configs appear as session instability under load, not a textbook MTU error.
 - For genuinely intermittent issues, continuous polling gives you a timestamped record to work from. A one-time manual check gives you nothing if the session's stable when you look.
 
 ---
+
+*Sources: [AWS Direct Connect — BGP-specific settings](https://docs.aws.amazon.com/directconnect/latest/UserGuide/bgp-specific-settings.html) · [AWS Direct Connect — MTUs for private and transit virtual interfaces](https://docs.aws.amazon.com/directconnect/latest/UserGuide/set-jumbo-frames-vif.html) · [AWS re:Post — Enable BFD for a Direct Connect connection](https://repost.aws/knowledge-center/enable-bfd-direct-connect)*
 
 *Want the BGP health-check script (and two others) ready to run against your own inventory? [Grab the NetOps Script Library](/resources/) — free. Dealing with this right now and need a second pair of eyes? [Book a War Room session](/resources/#work-with-me).*

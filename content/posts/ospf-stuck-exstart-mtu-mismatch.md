@@ -12,7 +12,7 @@ tags:
   - troubleshooting
   - cisco-ios
   - rfc-2328
-categories: ["incident", "architecture"]
+categories: ["explainer", "architecture"]
 summary: "An OSPF neighbor sits in EXSTART while the other end shows EXCHANGE — why an interface MTU mismatch causes the asymmetric signature, how to spot it, and how to fix it."
 description: "Why OSPF adjacencies stick in EXSTART: an interface MTU mismatch silently rejects DBD packets per RFC 2328. How to spot it, debug it, and fix it."
 ---
@@ -41,7 +41,7 @@ Take the simplest topology that produces this:
 
 The mismatch origin here is as plain as it gets: one interface was explicitly configured `mtu 1450` while the neighbor ran the IOS default of 1500. That single line is enough to break the adjacency.
 
-The harder variant is the one worth carrying around. I've seen the case where both customer routers had **MTU 1500** configured and matching — and OSPF still stuck in EXSTART. The mismatch wasn't on the routers at all. The Frame Relay PVC traversed three providers, and the provider *in the middle* had the PVC MTU set to **1100 bytes**. The endpoints agreed; the path didn't. That's the trap: a clean `show interface` on both ends tells you nothing about what the transport in between will actually carry.
+The harder variant is the one worth carrying around. A field report in the comments of an ipSpace.net post describes a case where both customer routers had **MTU 1500** configured and matching — and OSPF still stuck in EXSTART. The mismatch wasn't on the routers at all. The Frame Relay PVC traversed three providers, and the provider *in the middle* had the PVC MTU set to **1100 bytes**. The endpoints agreed; the path didn't. That's the trap: a clean `show interface` on both ends tells you nothing about what the transport in between will actually carry.
 
 ## Diagnostic path
 

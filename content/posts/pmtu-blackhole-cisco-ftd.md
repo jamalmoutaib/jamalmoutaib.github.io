@@ -219,13 +219,13 @@ Once ICMP Type 3 Code 4 messages could reach source hosts, Path MTU Discovery wo
 
 ---
 
-> **Best Practice Note:** Fixing the ICMP policy resolved this case. But TCP MSS clamping adds a layer of protection that holds even when ICMP is filtered by devices outside your control — upstream providers, transit networks, remote-site firewalls:
+> **Best Practice Note:** Fixing the ICMP policy resolved this case. But TCP MSS clamping adds a layer of protection that holds even when ICMP is filtered by devices outside your control — upstream providers, transit networks, remote-site firewalls. The underlying command is:
 >
-> ```bash
+> ```text
 > sysopt connection tcpmss 1308
 > ```
 >
-> Deploy both. They address the same problem from different angles.
+> On an FMC-managed FTD you don't type it at the CLI: set the `tcpMssBytes` text object and deploy the predefined `Sysopt_basic` FlexConfig object. The default maximum is 1380. The setting is global, not per interface, so it applies to all through traffic, VPN or not. Deploy both. They address the same problem from different angles.
 
 ---
 
@@ -235,4 +235,4 @@ Once ICMP Type 3 Code 4 messages could reach source hosts, Path MTU Discovery wo
 - **PMTU Discovery depends on ICMP Type 3.** Block Fragmentation Needed anywhere in the path and the feedback loop breaks silently.
 - **Echo and echo-reply are not enough.** ICMP Type 3 is operationally critical on any VPN-facing interface. Permit it explicitly.
 - **A healthy tunnel doesn't mean healthy application traffic.** TCP sessions can stall on a fully operational VPN — which is why this pattern gets misattributed to servers and applications.
-- **MSS clamping is resilient where ICMP isn't.** Standard complement on any VPN-facing interface.
+- **MSS clamping is resilient where ICMP isn't.** On FTD it's a global FlexConfig setting, so size it for the VPN path and check it against the rest of your traffic.
