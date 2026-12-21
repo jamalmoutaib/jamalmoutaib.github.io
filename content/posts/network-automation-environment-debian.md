@@ -1,7 +1,7 @@
 ---
 title: "Building a Network Automation Environment on Debian: Python, Ansible, Terraform, and Git"
-date: 2026-05-31
-draft: true
+date: 2026-12-21
+draft: false
 tags:
   - network-automation
   - ansible
@@ -23,7 +23,7 @@ A warning up front, because it's the thing that wastes the most time: several po
 
 ## What you need
 
-- A fresh Debian 11 or 12 server, sudo access.
+- A fresh Debian 12 or 13 server, sudo access.
 - Working knowledge of networking and the Linux command line.
 
 ## Phase 1 — Environment setup
@@ -58,7 +58,7 @@ ansible-galaxy collection install cisco.ios arista.eos junipernetworks.junos
 ### Terraform
 
 ```bash
-sudo apt install -y gnupg software-properties-common
+sudo apt install -y gnupg lsb-release
 wget -O- https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
 echo "deb [signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
 sudo apt update && sudo apt install -y terraform
@@ -231,7 +231,7 @@ terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 5.0"
+      version = "~> 6.0"
     }
   }
 }
@@ -256,7 +256,7 @@ terraform plan
 # terraform apply   # when you actually mean it
 ```
 
-I bumped the AWS provider to `~> 5.0` — the `4.0` pin many guides still show is two majors behind and will pull a years-old provider.
+I pinned the AWS provider to `~> 6.0`, the current major version. The `~> 4.0` pin many guides still show is two majors behind and will pull a years-old provider.
 
 ## Phase 5 — Git
 
@@ -319,7 +319,7 @@ EOF
 chmod +x ~/network-automation/.git/hooks/pre-commit
 ```
 
-> **Trap — `terraform fmt -check "$file"`.** `terraform fmt` operates on a directory, not a single file path piped in one at a time. Use `fmt -check -recursive` against the terraform directory (shown above), or it'll error or silently check nothing.
+> **Tip — one `terraform fmt` call, not a loop.** `terraform fmt` accepts a single file, but there's no need to loop over files the way the Ansible and Python checks do. `fmt -check -recursive` against the terraform directory (shown above) checks every `.tf` file in one call and exits non-zero if any needs formatting.
 
 ### Scheduled backups with cron
 
@@ -356,7 +356,20 @@ Scaffold and run a role test on a Linux container — this validates templating 
 cd ~/network-automation/ansible/roles
 ansible-galaxy role init ios_config
 cd ios_config
-molecule init scenario -d docker
+molecule init scenario
+```
+
+Current Molecule no longer takes a driver flag on `init`. Set the driver and a test image in `molecule/default/molecule.yml`, then remove the generated `create.yml` and `destroy.yml` so the Docker driver's own playbooks are used:
+
+```yaml
+driver:
+  name: docker
+platforms:
+  - name: instance
+    image: docker.io/library/debian:12
+```
+
+```bash
 molecule test   # create → converge → idempotence → verify → destroy
 ```
 
@@ -377,12 +390,12 @@ A correct VLAN role task today looks like:
 
 ### Collaboration — Gitea or GitHub/GitLab
 
-For a self-hosted option, Gitea runs comfortably on the same Debian box. Pin a current release rather than copy-pasting an old version number:
+For a self-hosted option, Gitea runs comfortably on the same Debian box. Pin a current release rather than copy-pasting an old version number (Gitea moved from 1.x to 28.x numbering in 2026):
 
 ```bash
 sudo apt install -y sqlite3
-# Check https://dl.gitea.com for the latest 1.2x release and substitute below
-VERSION=1.21.11
+# Check https://dl.gitea.com for the latest release and substitute below
+VERSION=28.5.0
 wget -O gitea "https://dl.gitea.com/gitea/${VERSION}/gitea-${VERSION}-linux-amd64"
 chmod +x gitea && sudo mv gitea /usr/local/bin/
 sudo adduser --system --group --disabled-password --home /var/lib/gitea git
