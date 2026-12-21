@@ -3,6 +3,8 @@ name: Deploy Hugo site to Pages
 on:
   push:
     branches: ["main"]
+  schedule:
+    - cron: "0 6 * * *"  # daily rebuild publishes posts whose date has arrived
 
 permissions:
   contents: read

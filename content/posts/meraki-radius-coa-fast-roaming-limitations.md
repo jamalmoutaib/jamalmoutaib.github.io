@@ -1,6 +1,6 @@
 ---
 title: "When RADIUS CoA Breaks Fast Roaming: Understanding the Impact on Cisco Meraki Wireless"
-date: 2026-12-04
+date: 2027-02-14
 draft: false
 categories: ["incident", "architecture"]
 tags:

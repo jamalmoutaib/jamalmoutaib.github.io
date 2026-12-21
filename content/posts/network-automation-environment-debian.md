@@ -1,6 +1,6 @@
 ---
 title: "Building a Network Automation Environment on Debian: Python, Ansible, Terraform, and Git"
-date: 2026-12-21
+date: 2027-01-03
 draft: false
 tags:
   - network-automation

@@ -1,6 +1,6 @@
 ---
 title: "One 'no' Command, Half a Rollback: When BGP Redistribution Stays On Without Its Filter"
-date: 2026-12-04
+date: 2027-01-31
 draft: false
 tags: ["bgp", "redistribution", "route-map", "cisco-ios-xe", "rollback", "change-management"]
 categories: ["incident", "architecture"]
