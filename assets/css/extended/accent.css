@@ -8,3 +8,33 @@
 .post-content a:hover {
     color: #f5b94f;
 }
+
+/* Diagrams stay inside the text column at any width */
+.post-content .mermaid {
+    overflow-x: auto;
+    text-align: center;
+}
+
+/* Phone */
+@media screen and (max-width: 600px) {
+    :root {
+        --header-height: 48px;
+    }
+    .post-title,
+    .page-header h1 {
+        font-size: 28px;
+        line-height: 1.25;
+    }
+    .first-entry .entry-header h1 {
+        font-size: 30px;
+    }
+    .post-content h2 {
+        font-size: 24px;
+    }
+    .post-content h3 {
+        font-size: 20px;
+    }
+    .post-content table {
+        font-size: 15px;
+    }
+}

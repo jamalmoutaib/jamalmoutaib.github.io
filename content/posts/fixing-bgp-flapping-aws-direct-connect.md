@@ -13,7 +13,7 @@ Intermittent BGP flapping over Direct Connect is one of those problems that look
 ## Topology
 
 ```mermaid
-graph LR
+graph TD
     A[On-prem CPE Router] -->|Private or transit VIF| B[Direct Connect Location]
     B --> C[Direct Connect Gateway]
     C -->|private VIF| D[Virtual Private Gateway]

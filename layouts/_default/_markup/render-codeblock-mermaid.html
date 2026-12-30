@@ -1,4 +1,12 @@
 <pre class="mermaid">
 {{ .Inner }}
 </pre>
+{{- /* Loaded here, once per page: PaperMod caches its footer across pages, so extend_footer.html can't do it. */ -}}
+{{ if not (.Page.Store.Get "hasMermaid") }}
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: false, theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'default' });
+  mermaid.run();
+</script>
+{{ end }}
 {{ .Page.Store.Set "hasMermaid" true }}
