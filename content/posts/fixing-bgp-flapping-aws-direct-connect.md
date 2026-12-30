@@ -119,4 +119,4 @@ Watch `Up/Down` time climb continuously across at least one full suspected-trigg
 
 *Sources: [AWS Direct Connect — BGP-specific settings](https://docs.aws.amazon.com/directconnect/latest/UserGuide/bgp-specific-settings.html) · [AWS Direct Connect — MTUs for private and transit virtual interfaces](https://docs.aws.amazon.com/directconnect/latest/UserGuide/set-jumbo-frames-vif.html) · [AWS re:Post — Enable BFD for a Direct Connect connection](https://repost.aws/knowledge-center/enable-bfd-direct-connect)*
 
-*Want the BGP health-check script (and two others) ready to run against your own inventory? [Grab the NetOps Script Library](/resources/) — free. Dealing with this right now and need a second pair of eyes? [Book a War Room session](/resources/#work-with-me).*
+*Want the BGP health-check script (and two others) ready to run against your own inventory? [Grab the NetOps Script Library](/resources/) — free.*
