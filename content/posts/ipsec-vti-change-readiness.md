@@ -1,6 +1,6 @@
 ---
 title: "The Config Was Ready. The Router Wasn't: Pre-Change Readiness for an IPsec VTI on IOS XE"
-date: 2027-01-17
+date: 2027-05-09
 draft: false
 categories: ["incident", "security"]
 tags:
