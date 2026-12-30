@@ -13,6 +13,9 @@ tags:
   - network-automation
 summary: "A Nornir script that pulls the running config from every IOS-XE device in parallel and commits only what changed to Git, so the backup history doubles as a change log."
 description: "Back up IOS-XE configs with Nornir and Netmiko, commit only real changes to Git, and turn your backup folder into a searchable change history."
+cover:
+  image: "images/covers/nornir-git-config-backups-ios-xe.png"
+  alt: "A diff of configs/edge-rtr-01.cfg with one added line, an ip route"
 ---
 
 A config backup that overwrites yesterday's file answers one question: what does the device look like now. A backup that lives in Git answers the better one: what changed, when, and on which box. That second question is the one you're asking at 2 a.m. during a P1.

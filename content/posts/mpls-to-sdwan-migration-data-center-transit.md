@@ -13,6 +13,9 @@ tags:
   - routing-loops
 summary: "During an MPLS to Cisco SD-WAN migration, migrated and legacy sites must keep talking. The data center is the bridge, and two DC edges redistributing between OMP and the LAN is where routing loops start. Here is the order of work and the loop controls Cisco documents."
 description: "Moving sites from MPLS to Cisco SD-WAN: why the data center goes first as transit, how the two-edge redistribution loop forms, and the controls that stop it."
+cover:
+  image: "images/covers/mpls-to-sdwan-migration-data-center-transit.png"
+  alt: "The data center links a legacy branch and an SD-WAN branch during the migration"
 ---
 
 A WAN migration is never a single night. For weeks or months you run two networks: sites already on SD-WAN and sites still on MPLS, and they still have to reach each other. How well that works decides how smooth the whole project feels. Most of the hard design work happens in that in-between phase, well before the final cutover.

@@ -15,6 +15,9 @@ tags:
   - troubleshooting
 summary: "How an authentication configuration change can affect wireless mobility, real-time applications and the end-user experience."
 description: "Understand how RADIUS Change of Authorization affects fast roaming on Cisco Meraki wireless networks, the MR33 firmware limitation, and the operational impact on enterprise users."
+cover:
+  image: "images/covers/meraki-radius-coa-fast-roaming-limitations.png"
+  alt: "A client roams from AP1 to AP2 and needs a full EAP authentication again under Meraki legacy CoA"
 ---
 
 ## Introduction

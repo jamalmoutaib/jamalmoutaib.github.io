@@ -12,6 +12,9 @@ tags:
   - configure-replace
 summary: "Automation makes a mistake reach every device in minutes. Ansible's serial waves and failure limits contain the damage, and IOS XE's confirmed configure replace gives each router its own way back. Here is how the two fit together."
 description: "Roll out network config safely at scale: Ansible serial batches, max_fail_percentage, a verify step, and IOS XE configure replace with auto-revert as the safety net."
+cover:
+  image: "images/covers/pushing-config-to-hundreds-of-devices-safely.png"
+  alt: "Rollout in waves: one device, then five, then 25% at a time"
 ---
 
 The good news about network automation is that one playbook can change four hundred routers in the time it used to take to change four. The bad news is the same sentence. A wrong line, pushed to everything at once, is an outage on every site at once.

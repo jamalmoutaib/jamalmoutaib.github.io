@@ -15,6 +15,9 @@ tags:
   - change-management
 summary: "A reviewed, peer-checked IKEv2 VTI change hit '% Invalid input detected' on the very first crypto line. The cause was a missing securityk9 licence, and the fix needed a reload nobody had approved yet."
 description: "Why an IKEv2 IPsec VTI change failed on an ISR4000: securityk9 not enabled. How to check licence, image, routing and approvals before the change window."
+cover:
+  image: "images/covers/ipsec-vti-change-readiness.png"
+  alt: "A router rejects crypto ikev2 proposal with Invalid input detected, because securityk9 shows None"
 ---
 
 ## Introduction

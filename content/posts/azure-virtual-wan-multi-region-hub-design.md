@@ -12,6 +12,9 @@ tags:
   - cloud-networking
 summary: "Azure Virtual WAN makes a multi-region hub-and-spoke look simple, but a few early choices are one-way: the SKU upgrade, the hub address space, and changes to the default route table under routing intent. Here is what to settle before the first hub goes live."
 description: "Planning Azure Virtual WAN across regions: Basic vs Standard, hub address sizing, hub capacity, and routing intent's limits. The choices you can't take back."
+cover:
+  image: "images/covers/azure-virtual-wan-multi-region-hub-design.png"
+  alt: "Azure Virtual WAN choices: Basic to Standard is one-way, hub address space is fixed at creation, routing intent rewrites routes"
 ---
 
 Azure Virtual WAN takes most of the routing work out of a hub-and-spoke design. You deploy a hub per region, connect VNets, VPN sites and ExpressRoute circuits, and Microsoft runs the hub routers. In Standard, the hubs connect to each other in a full mesh without you building any peering.

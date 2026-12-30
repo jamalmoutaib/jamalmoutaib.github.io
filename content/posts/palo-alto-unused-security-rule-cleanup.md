@@ -13,6 +13,9 @@ tags:
   - panorama
 summary: "Hit counts tell you which Palo Alto security rules haven't matched traffic, but they reset more often than people think and aren't synced between HA peers. A safe cleanup checks both peers, disables before it deletes, and waits."
 description: "Clean up unused PAN-OS security rules safely: Policy Optimizer, hit-count CLI, the reset and HA traps, and a disable-first process that avoids outages."
+cover:
+  image: "images/covers/palo-alto-unused-security-rule-cleanup.png"
+  alt: "Three steps for an unused rule: disable, wait one full business cycle, delete"
 ---
 
 Every firewall rulebase grows. Rules get added for a project, a migration or a one-off request, and almost nobody removes them when the reason goes away. After a few years you have hundreds of rules, nobody is sure which ones still matter, and every new change takes longer to review because of it.

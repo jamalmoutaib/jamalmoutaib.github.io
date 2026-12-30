@@ -6,6 +6,9 @@ tags: ["bgp", "redistribution", "route-map", "cisco-ios-xe", "rollback", "change
 categories: ["incident", "architecture"]
 summary: "A BGP rollback command removed only the route-map, leaving static redistribution unfiltered and routes advertised to the wrong region. Here is the fix."
 description: "A BGP rollback command removed only the route-map, leaving static redistribution unfiltered and routes advertised to the wrong region. Here is the fix."
+cover:
+  image: "images/covers/bgp-rollback-no-redistribute-route-map.png"
+  alt: "The command no redistribute static route-map RT-FAILOVER leaves redistribute static in BGP with no filter"
 ---
 
 ## The short version
