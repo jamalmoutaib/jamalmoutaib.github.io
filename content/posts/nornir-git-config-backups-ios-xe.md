@@ -1,6 +1,6 @@
 ---
 title: "Config Backups for IOS-XE with Nornir and Git: Every Change Becomes a Diff"
-date: 2027-02-28
+date: 2027-05-23
 draft: false
 categories: ["explainer", "automation"]
 tags:
