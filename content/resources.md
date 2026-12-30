@@ -20,4 +20,4 @@ Three production-pattern Python scripts for multi-vendor network operations — 
 
 **Architecture Review** (30 min) — Design sanity-check for SD-WAN migrations, Zero Trust roadmaps, or automation framework decisions before you commit engineering hours.
 
-*[Book a session →](#)* — replace with your Topmate/Cal.com + Stripe Payment Link once set up.
+**[Message me on LinkedIn to book a session →](https://linkedin.com/in/jamalmoutaib)**
