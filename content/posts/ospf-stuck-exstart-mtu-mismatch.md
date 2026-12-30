@@ -15,6 +15,9 @@ tags:
 categories: ["explainer", "architecture"]
 summary: "An OSPF neighbor sits in EXSTART while the other end shows EXCHANGE — why an interface MTU mismatch causes the asymmetric signature, how to spot it, and how to fix it."
 description: "Why OSPF adjacencies stick in EXSTART: an interface MTU mismatch silently rejects DBD packets per RFC 2328. How to spot it, debug it, and fix it."
+cover:
+  image: "images/covers/ospf-stuck-exstart-mtu-mismatch.png"
+  alt: "Two OSPF routers that never reach FULL: EXCHANGE with MTU 1500 and EXSTART with MTU 1450"
 ---
 
 ## State

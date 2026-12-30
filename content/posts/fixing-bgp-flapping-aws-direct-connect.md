@@ -6,6 +6,9 @@ categories: ["explainer", "cloud-networking"]
 tags: ["bgp", "aws", "direct-connect", "hybrid-cloud", "troubleshooting", "automation"]
 summary: "A systematic, ordered checklist for diagnosing intermittent BGP flapping over AWS Direct Connect — BFD, timers, MTU, physical layer, and the AWS-side checks vendor docs don't walk you through."
 description: "Diagnose and fix intermittent BGP flapping over AWS Direct Connect with an ordered root-cause checklist covering BFD, BGP timers, MTU, physical layer, and AWS Health Dashboard checks."
+cover:
+  image: "images/covers/fixing-bgp-flapping-aws-direct-connect.png"
+  alt: "BGP session state over time on AWS Direct Connect, dropping from up to down three times"
 ---
 
 Intermittent BGP flapping over Direct Connect is one of those problems that looks like "the cloud is unreliable" — until you work the checklist. At that point it's almost always one of six specific, checkable things. This is the order I run through them: cheapest and fastest first, before anyone opens a case with AWS Support.

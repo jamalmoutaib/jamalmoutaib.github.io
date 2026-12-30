@@ -14,6 +14,9 @@ tags:
   - belgium
 summary: "A Brussels court order makes public DNS resolvers block sports-piracy domains for Belgian users. Cisco has suspended OpenDNS and Cloudflare withdraws 1.1.1.1 on 9 January 2027, while Google complies. Here is what changes and what to check in your own network."
 description: "Belgium's DNS blocking order explained: OpenDNS suspended from 17 Dec, 1.1.1.1 gone on 9 Jan 2027, Google returning REFUSED. The resolver audit to run now."
+cover:
+  image: "images/covers/belgium-dns-blocking-order-public-resolvers.png"
+  alt: "In Belgium: Cisco OpenDNS suspended, Cloudflare 1.1.1.1 ends 9 January 2027, Google 8.8.8.8 blocks the listed domains"
 ---
 
 On 9 January 2027, Cloudflare stops serving 1.1.1.1 to anyone whose IP address geolocates to Belgium. According to Cisco's notice, OpenDNS has been unavailable there since 17 December. Both addresses tend to end up in DHCP scopes, firewall forwarders and appliance defaults. Often someone typed them in years ago as a quick fix and nobody has looked at them since. Now a court order has removed them for a whole country with a few weeks' notice, over the holidays. That is worth an hour of any network team's time, inside Belgium or not.

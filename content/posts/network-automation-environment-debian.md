@@ -15,6 +15,9 @@ tags:
 categories: ["explainer", "automation"]
 summary: "A from-scratch build of a network automation environment on Debian — Python, Ansible, Terraform, Git — plus the testing, collaboration, and monitoring layers, with the common how-to-guide traps called out where they bite."
 description: "Build a network automation environment on Debian — Python, Ansible, Terraform, Git, plus Molecule testing, collaboration, and monitoring, common traps fixed."
+cover:
+  image: "images/covers/network-automation-environment-debian.png"
+  alt: "Python, Ansible, Terraform and Git stacked on Debian 12 or 13"
 ---
 
 This is the build I'd hand a new engineer setting up a network automation environment from a clean Debian box: Python, Ansible, Terraform, and Git, then the layers most guides skip — testing, collaboration, and monitoring. It's a how-to, not a war story, so treat it as a reference you can copy from.
